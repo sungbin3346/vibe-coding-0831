@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHINEAMIC - 수의의료센터</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'shine-blue': '#1e3a8a',
+                        'shine-light-blue': '#3b82f6',
+                        'shine-gray': '#6b7280',
+                        'shine-light-gray': '#f3f4f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans">
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white shadow-md z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-shine-light-blue rounded-full"></div>
+                <span class="text-xl font-bold text-shine-blue">SHINEAMIC</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-shine-gray hover:text-shine-blue transition-colors">소개</a>
+                <a href="#services" class="text-shine-gray hover:text-shine-blue transition-colors">진료과목</a>
+                <a href="#staff" class="text-shine-gray hover:text-shine-blue transition-colors">의료진</a>
+                <a href="#cases" class="text-shine-gray hover:text-shine-blue transition-colors">진료사례</a>
+                <a href="#reviews" class="text-shine-gray hover:text-shine-blue transition-colors">후기</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="#about" class="block text-shine-gray hover:text-shine-blue transition-colors">소개</a>
+                <a href="#services" class="block text-shine-gray hover:text-shine-blue transition-colors">진료과목</a>
+                <a href="#staff" class="block text-shine-gray hover:text-shine-blue transition-colors">의료진</a>
+                <a href="#cases" class="block text-shine-gray hover:text-shine-blue transition-colors">진료사례</a>
+                <a href="#reviews" class="block text-shine-gray hover:text-shine-blue transition-colors">후기</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen bg-gradient-to-br from-gray-900 via-shine-blue to-gray-800 flex items-center justify-center">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="relative z-10 text-center text-white">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">SHINEAMIC</h1>
+            <p class="text-xl md:text-2xl mb-8">최첨단 수의의료센터</p>
+            <div class="animate-bounce">
+                <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Mission Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">SHINEAMIC Brand Mission</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-64 h-64 mx-auto mb-6 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <span class="text-gray-500">수의사가 개를 치료하는 이미지</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">최첨단 의료기술</h3>
+                    <p class="text-gray-600">최신 의료장비와 기술을 활용하여 정확한 진단과 치료를 제공합니다.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-64 h-64 mx-auto mb-6 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <span class="text-gray-500">수술 중인 이미지</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">높은 수준의 의료진</h3>
+                    <p class="text-gray-600">풍부한 경험과 전문성을 갖춘 수의사들이 최고의 의료 서비스를 제공합니다.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-64 h-64 mx-auto mb-6 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <span class="text-gray-500">동물과의 따뜻한 상호작용 이미지</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">따뜻한 의료개념</h3>
+                    <p class="text-gray-600">반려동물과 보호자에게 따뜻한 마음으로 접근하는 의료 철학을 지향합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-shine-blue text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-lg mb-2">진료건수</h3>
+            <p class="text-sm mb-8">다년간 축적된 임상데이터</p>
+            <div class="text-6xl md:text-8xl font-bold mb-12">125,931건</div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-2xl font-bold">9,315건</div>
+                    <p class="text-sm">연간 진료</p>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold">51,583건</div>
+                    <p class="text-sm">총 진료</p>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold">247</div>
+                    <p class="text-sm">의료진</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Staff Section -->
+    <section id="staff" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">SHINEAMIC 대표의료진</h2>
+            <p class="text-gray-600 mb-12">최고의 전문성을 갖춘 수의사들이 반려동물의 건강을 책임집니다.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-48 h-48 mx-auto mb-4 bg-gray-200 rounded-full flex items-center justify-center">
+                        <span class="text-gray-500">수의사 1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">김수의사</h3>
+                    <p class="text-gray-600">내과 전문의</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-48 h-48 mx-auto mb-4 bg-gray-200 rounded-full flex items-center justify-center">
+                        <span class="text-gray-500">수의사 2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">이수의사</h3>
+                    <p class="text-gray-600">외과 전문의</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-48 h-48 mx-auto mb-4 bg-gray-200 rounded-full flex items-center justify-center">
+                        <span class="text-gray-500">수의사 3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">박수의사</h3>
+                    <p class="text-gray-600">영상의학 전문의</p>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <a href="#" class="inline-flex items-center text-shine-blue hover:text-shine-light-blue transition-colors">
+                    자세히보기
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Medical Center Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">SHINEAMIC 전문의료센터</h2>
+            <p class="text-gray-600 mb-12">각 분야별 전문의료진이 최고의 치료를 제공합니다.</p>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center relative">
+                        <span class="text-gray-500">개 골격 이미지</span>
+                        <div class="absolute top-4 left-4 text-white font-bold text-xl">Bone Joint</div>
+                    </div>
+                    <div class="absolute bottom-4 right-4 flex space-x-2">
+                        <button class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">정형외과 전문센터</h3>
+                    <p class="text-gray-600 mb-6">최신 정형외과 장비와 숙련된 전문의료진이 반려동물의 뼈와 관절 질환을 정확히 진단하고 치료합니다. MRI, CT 등 첨단 영상장비를 활용하여 정밀한 진단이 가능합니다.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• 관절염 치료</li>
+                        <li>• 인대 손상 수술</li>
+                        <li>• 골절 치료</li>
+                        <li>• 척추 질환 치료</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Imaging Center Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">SHINEAMIC 영상센터</h2>
+            <p class="text-gray-600 mb-12">최첨단 영상장비로 정확한 진단을 제공합니다.</p>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">영상의학 전문센터</h3>
+                    <p class="text-gray-600 mb-6">MRI, CT, 초음파 등 최신 영상장비를 보유하고 있어 정확한 진단이 가능합니다. 숙련된 영상의학 전문의가 정밀한 판독을 제공합니다.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• MRI 검사</li>
+                        <li>• CT 검사</li>
+                        <li>• 초음파 검사</li>
+                        <li>• X-ray 검사</li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <div class="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <span class="text-gray-500">MRI 기기 이미지</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4 flex space-x-2">
+                        <button class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Case Section -->
+    <section id="cases" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-1">
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h2 class="text-3xl font-bold mb-2 text-gray-800">MEDICAL CASE</h2>
+                        <p class="text-gray-600 mb-6">진료 케이스</p>
+                        <div class="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center mb-4">
+                            <span class="text-gray-500">고양이 진료 이미지</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-3">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">CT 이미지</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">뇌종양 진단 케이스</h3>
+                            <p class="text-sm text-gray-600 mb-3">MRI 검사를 통해 정확한 진단 후 성공적인 수술 완료</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">김수의사</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">X-ray 이미지</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">관절염 치료 케이스</h3>
+                            <p class="text-sm text-gray-600 mb-3">정형외과 치료로 완전한 회복</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">이수의사</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">초음파 이미지</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">심장질환 진단</h3>
+                            <p class="text-sm text-gray-600 mb-3">초음파 검사로 조기 발견하여 치료 성공</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">박수의사</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">MRI 이미지</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">척추 질환 치료</h3>
+                            <p class="text-sm text-gray-600 mb-3">정밀한 진단 후 수술로 완치</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">김수의사</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Section -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-1">
+                    <div class="bg-shine-light-gray p-8 rounded-lg">
+                        <h2 class="text-3xl font-bold mb-2 text-gray-800">REVIEW</h2>
+                        <p class="text-gray-600 mb-6">고객후기</p>
+                        <div class="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center mb-4">
+                            <span class="text-gray-500">강아지 이미지</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-3">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md border">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">강아지 후기 이미지</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">우리 강아지가 완전히 회복했어요!</h3>
+                            <p class="text-sm text-gray-600 mb-3">관절염으로 걷기 힘들어했는데, 정형외과 치료로 완전히 회복했습니다. 의사선생님들이 정말 친절하고 전문적이에요.</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">멍멍이 엄마</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">고양이 후기 이미지</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">정확한 진단에 감사합니다</h3>
+                            <p class="text-sm text-gray-600 mb-3">MRI 검사로 정확한 진단을 받을 수 있었고, 수술도 성공적으로 완료되었습니다.</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">냥냥이 아빠</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">강아지 후기 이미지 2</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">최고의 의료진입니다</h3>
+                            <p class="text-sm text-gray-600 mb-3">심장질환으로 걱정했는데, 초음파 검사로 조기 발견하여 치료할 수 있었습니다.</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">강아지 가족</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border">
+                            <div class="w-full h-32 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-500">고양이 후기 이미지 2</span>
+                            </div>
+                            <h3 class="font-semibold mb-2">따뜻한 마음으로 치료해주셔서</h3>
+                            <p class="text-sm text-gray-600 mb-3">척추 질환으로 고생했는데, 수술 후 완전히 회복했습니다. 감사합니다!</p>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-3"></div>
+                                <span class="text-sm text-gray-500">고양이 엄마</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-shine-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-6 h-6 bg-shine-light-blue rounded-full"></div>
+                        <span class="text-xl font-bold">SHINEAMIC</span>
+                    </div>
+                    <p class="text-sm text-gray-300">최첨단 수의의료센터</p>
+                </div>
+                <div class="text-sm text-gray-300">
+                    <p>서울특별시 강남구 테헤란로 123</p>
+                    <p>전화: 02-1234-5678</p>
+                    <p>이메일: info@shineamic.com</p>
+                    <p class="mt-4">&copy; 2024 SHINEAMIC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
